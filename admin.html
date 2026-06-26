@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Správa poptávek | Servis oken Vsetín</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5cad;
+            --primary-dark: #12407a;
+            --secondary: #28a745;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --text: #2d3436;
+            --muted: #636e72;
+            --border: #e1e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .admin-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(26,92,173,0.3);
+        }
+
+        .admin-header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-white {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-white:hover { background: rgba(255,255,255,0.25); }
+
+        .btn-green {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-green:hover { background: #218838; transform: translateY(-1px); }
+
+        .btn-red {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-red:hover { background: #c0392b; transform: translateY(-1px); }
+
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            padding: 1.5rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px 30px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        /* Main content */
+        .main {
+            padding: 0 2rem 2rem;
+        }
+
+        /* Filter bar */
+        .filter-bar {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .filter-bar input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .filter-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Table */
+        .table-container {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background: var(--primary);
+            color: white;
+        }
+
+        th {
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        tr:hover td { background: #f8fbff; }
+
+        .td-name { font-weight: 600; color: var(--primary); }
+        .td-date { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+        .td-message { color: var(--text); max-width: 300px; }
+        .td-contact { line-height: 1.8; }
+
+        .contact-link {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.87rem;
+            transition: color 0.2s;
+        }
+
+        .contact-link:hover { color: var(--primary); }
+        .contact-link i { margin-right: 5px; width: 14px; }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .status-nova    { background: #fff3cd; color: #856404; }
+        .status-vyrizen { background: #d1e7dd; color: #0a3622; }
+        .status-ceka    { background: #cfe2ff; color: #084298; }
+
+        .status-badge:hover { transform: scale(1.05); }
+
+        /* Row actions */
+        .row-actions { display: flex; gap: 8px; align-items: center; }
+
+        .btn-icon {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-reply  { background: #e3f2fd; color: var(--primary); }
+        .btn-delete { background: #fdecea; color: var(--danger); }
+        .btn-reply:hover  { background: var(--primary); color: white; }
+        .btn-delete:hover { background: var(--danger);  color: white; }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+            display: block;
+        }
+
+        .empty-state h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--text); }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2d3436;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 9999;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: white; }
+
+        @media (max-width: 768px) {
+            .admin-header { flex-direction: column; gap: 10px; text-align: center; }
+            .stats-bar { padding: 1rem; gap: 10px; }
+            .main { padding: 0 1rem 2rem; }
+            th:nth-child(4), td:nth-child(4) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-header">
+        <h1>
+            <i class="fas fa-inbox"></i>
+            Správa poptávek — Servis oken Vsetín
+        </h1>
+        <div class="header-actions">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Zpět na web
+            </a>
+            <button class="btn btn-green" onclick="exportCSV()">
+                <i class="fas fa-file-csv"></i> Export CSV
+            </button>
+            <button class="btn btn-red" onclick="confirmClearAll()">
+                <i class="fas fa-trash"></i> Smazat vše
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-number" id="statTotal">0</div>
+            <div class="stat-label">Celkem poptávek</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" style="color: #856404;" id="statNew">0</div>
+            <div class="stat-label">Nové (nevyřízené)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" style="color: var(--secondary);" id="statDone">0</div>
+            <div class="stat-label">Vyřízené</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" style="color: #084298;" id="statWait">0</div>
+            <div class="stat-label">Čekající na odpověď</div>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Filter -->
+        <div class="filter-bar">
+            <i class="fas fa-search" style="color: var(--muted);"></i>
+            <input type="text" id="searchInput" placeholder="Hledat podle jména, emailu nebo telefonu..." oninput="renderTable()">
+            <select id="statusFilter" onchange="renderTable()" style="padding:10px 15px; border:2px solid var(--border); border-radius:8px; font-family:inherit; font-size:0.9rem; cursor:pointer; background:white;">
+                <option value="">Všechny stavy</option>
+                <option value="nova">Nové</option>
+                <option value="ceka">Čekající</option>
+                <option value="vyrizen">Vyřízené</option>
+            </select>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Zákazník</th>
+                        <th>Kontakt</th>
+                        <th>Zpráva</th>
+                        <th>Datum</th>
+                        <th>Stav</th>
+                        <th>Akce</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+            <div id="emptyState" class="empty-state" style="display:none;">
+                <i class="fas fa-inbox"></i>
+                <h3>Zatím žádné poptávky</h3>
+                <p>Jakmile zákazník odešle formulář na webu, poptávka se zobrazí zde.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const KEY = 'servisOkenPoptavky';
+
+        function getData() {
+            return JSON.parse(localStorage.getItem(KEY) || '[]');
+        }
+
+        function saveData(data) {
+            localStorage.setItem(KEY, JSON.stringify(data));
+        }
+
+        function updateStats(data) {
+            document.getElementById('statTotal').textContent = data.length;
+            document.getElementById('statNew').textContent   = data.filter(d => d.status === 'nova').length;
+            document.getElementById('statDone').textContent  = data.filter(d => d.status === 'vyrizen').length;
+            document.getElementById('statWait').textContent  = data.filter(d => d.status === 'ceka').length;
+        }
+
+        function statusLabel(s) {
+            const map = { nova: 'Nová', vyrizen: 'Vyřízená', ceka: 'Čekající' };
+            return map[s] || s;
+        }
+
+        function nextStatus(s) {
+            const cycle = { nova: 'ceka', ceka: 'vyrizen', vyrizen: 'nova' };
+            return cycle[s] || 'nova';
+        }
+
+        function renderTable() {
+            const data   = getData();
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filter = document.getElementById('statusFilter').value;
+            const tbody  = document.getElementById('tableBody');
+            const empty  = document.getElementById('emptyState');
+
+            updateStats(data);
+
+            let rows = data.filter(d => {
+                const matchSearch = !search ||
+                    d.name.toLowerCase().includes(search) ||
+                    d.email.toLowerCase().includes(search) ||
+                    d.phone.toLowerCase().includes(search);
+                const matchStatus = !filter || d.status === filter;
+                return matchSearch && matchStatus;
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+
+            tbody.innerHTML = rows.map((d, i) => `
+                <tr id="row-${d.id}">
+                    <td style="color:var(--muted); font-size:0.8rem;">${data.indexOf(d) + 1}</td>
+                    <td class="td-name">${escHtml(d.name)}</td>
+                    <td class="td-contact">
+                        <a class="contact-link" href="mailto:${escHtml(d.email)}">
+                            <i class="fas fa-envelope"></i>${escHtml(d.email)}
+                        </a>
+                        <a class="contact-link" href="tel:${escHtml(d.phone)}">
+                            <i class="fas fa-phone"></i>${escHtml(d.phone)}
+                        </a>
+                    </td>
+                    <td class="td-message">${escHtml(d.message)}</td>
+                    <td class="td-date">${escHtml(d.date)}</td>
+                    <td>
+                        <span class="status-badge status-${d.status}" onclick="cycleStatus(${d.id})" title="Klikněte pro změnu stavu">
+                            ${statusLabel(d.status)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="row-actions">
+                            <button class="btn-icon btn-reply" title="Odpovědět e-mailem" onclick="replyTo('${escHtml(d.email)}', '${escHtml(d.name)}')">
+                                <i class="fas fa-reply"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" title="Smazat poptávku" onclick="deleteInquiry(${d.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function cycleStatus(id) {
+            const data = getData();
+            const item = data.find(d => d.id === id);
+            if (!item) return;
+            item.status = nextStatus(item.status);
+            saveData(data);
+            renderTable();
+            showToast('Stav změněn na: ' + statusLabel(item.status));
+        }
+
+        function deleteInquiry(id) {
+            if (!confirm('Opravdu smazat tuto poptávku?')) return;
+            const data = getData().filter(d => d.id !== id);
+            saveData(data);
+            renderTable();
+            showToast('Poptávka smazána.');
+        }
+
+        function replyTo(email, name) {
+            const subject = encodeURIComponent('Re: Vaše poptávka - Servis oken Vsetín');
+            const body    = encodeURIComponent('Dobrý den, ' + name + ',\n\nDěkujeme za vaši poptávku. ...\n\nS pozdravem,\nServis oken Vsetín\n+420 797 607 163');
+            window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+        }
+
+        function exportCSV() {
+            const data = getData();
+            if (data.length === 0) { showToast('Žádná data k exportu.'); return; }
+
+            const header = ['#', 'Datum', 'Jméno', 'E-mail', 'Telefon', 'Zpráva', 'Stav'];
+            const rows   = data.map((d, i) => [
+                i + 1,
+                '"' + d.date + '"',
+                '"' + d.name + '"',
+                '"' + d.email + '"',
+                '"' + d.phone + '"',
+                '"' + d.message.replace(/"/g, '""') + '"',
+                statusLabel(d.status)
+            ]);
+
+            const csv  = [header, ...rows].map(r => r.join(';')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url  = URL.createObjectURL(blob);
+            const a    = document.createElement('a');
+            a.href     = url;
+            a.download = 'poptavky_servis_oken_' + new Date().toISOString().slice(0,10) + '.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV exportováno ✓');
+        }
+
+        function confirmClearAll() {
+            if (!confirm('Opravdu smazat VŠECHNY poptávky? Tato akce je nevratná.')) return;
+            localStorage.removeItem(KEY);
+            renderTable();
+            showToast('Všechny poptávky smazány.');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function escHtml(str) {
+            return String(str)
+                .replace(/&/g,'&amp;')
+                .replace(/</g,'&lt;')
+                .replace(/>/g,'&gt;')
+                .replace(/"/g,'&quot;');
+        }
+
+        // Init
+        renderTable();
+    </script>
+</body>
+</html>

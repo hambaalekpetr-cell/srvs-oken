@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servis oken Vsetín | Profesionální opravy a seřízení</title>
+    <meta name="description"
+        content="Servis oken Vsetín - seřízení plastových, dřevěných i hliníkových oken. Opravy kování, výměna těsnění, odstranění profukování a pravidelný servis.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #1a5cad;
+            --primary-dark: #12407a;
+            --secondary: #28a745;
+            --accent: #f8f9fa;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .company-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-contacts {
+            display: flex;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            color: var(--primary);
+        }
+
+        .contact-item i {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('modern_window_service_hero_1782205039043.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 5%;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: var(--secondary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: #218838;
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        /* --- Services Section --- */
+        .section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 40px 0;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+            border: 1.5px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(26, 92, 173, 0.35);
+            box-shadow: 0 12px 40px rgba(26, 92, 173, 0.13);
+        }
+
+        .service-card.active {
+            border-color: var(--primary);
+            box-shadow: 0 12px 44px rgba(26, 92, 173, 0.18);
+            transform: translateY(0);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon,
+        .service-card.active .service-icon {
+            transform: scale(1.12);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-card>p {
+            font-size: 0.97rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        .service-card ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .service-card ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Service card toggle hint */
+        .sc-toggle-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 14px 0 20px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .service-card:hover .sc-toggle-hint,
+        .service-card.active .sc-toggle-hint {
+            opacity: 1;
+        }
+
+        .sc-toggle-hint .sc-chevron {
+            display: inline-block;
+            transition: transform 0.35s ease;
+            font-size: 0.75rem;
+        }
+
+        .service-card.active .sc-toggle-hint .sc-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Expandable detail panel */
+        .service-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .service-card.active .service-details {
+            max-height: 700px;
+            opacity: 1;
+        }
+
+        .service-details-inner {
+            border-top: 1.5px solid rgba(26, 92, 173, 0.10);
+            padding: 24px 4px 32px;
+            text-align: left;
+        }
+
+        .sd-lead {
+            font-size: 0.97rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .sd-steps {
+            list-style: none;
+            margin: 0 0 20px;
+            padding: 0;
+        }
+
+        .sd-steps li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            font-size: 0.91rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .sd-step-num {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+
+        .sd-callout {
+            background: rgba(26, 92, 173, 0.06);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .sd-callout strong {
+            color: var(--primary);
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-section {
+            background: var(--accent);
+        }
+
+        .pricing-table-container {
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th,
+        td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* --- Contact Form --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .submit-btn,
+        .cta-button {
+            display: inline-block;
+            width: auto;
+            min-width: 200px;
+            padding: 15px 30px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(26, 92, 173, 0.2);
+        }
+
+        .submit-btn:hover,
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(26, 92, 173, 0.3);
+        }
+
+        .submit-btn.alt-btn {
+            background: #f05454;
+            box-shadow: 0 4px 12px rgba(240, 84, 84, 0.2);
+        }
+
+        .submit-btn.alt-btn:hover {
+            background: #d43f3f;
+            box-shadow: 0 6px 18px rgba(240, 84, 84, 0.3);
+        }
+
+        /* --- Global Input/Select Styling --- */
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e1e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background-color: #fcfdfe;
+            transition: var(--transition);
+            appearance: none;
+            /* For custom select arrow */
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(26, 92, 173, 0.1);
+        }
+
+        /* Custom Arrow for select */
+        .form-group {
+            position: relative;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231a5cad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 18px;
+            padding-right: 45px;
+            cursor: pointer;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 10%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .footer-links {
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 1rem;
+            }
+
+            .header-contacts {
+                gap: 15px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                margin-top: 100px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: 60px 5%;
+            }
+
+            .header-contacts {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .service-card {
+                padding: 25px;
+            }
+        }
+
+        /* --- Calculator --- */
+        .calculator-section {
+            background: #f0f4f8;
+            padding: 80px 10%;
+        }
+
+        .calc-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .calc-inputs {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .calc-results {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .calc-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .calc-card.highlight {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .calc-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .calc-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .calc-unit {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .calc-cta {
+            margin-top: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .calc-cta:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .calc-inputs h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .calc-inputs p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- Features (Why service) --- */
+        .features-section {
+            background: var(--white);
+            padding: 80px 10%;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            text-align: center;
+            background: var(--white);
+            border: 1.5px solid rgba(26, 92, 173, 0.12);
+            border-radius: 16px;
+            padding: 36px 28px 0;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 12px rgba(26, 92, 173, 0.04);
+            overflow: hidden;
+        }
+
+        .feature-item:hover {
+            box-shadow: 0 8px 32px rgba(26, 92, 173, 0.13);
+            border-color: rgba(26, 92, 173, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .feature-item.active {
+            border-color: var(--primary);
+            box-shadow: 0 8px 36px rgba(26, 92, 173, 0.18);
+            transform: translateY(0);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(26, 92, 173, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover .feature-icon,
+        .feature-item.active .feature-icon {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .feature-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-item>p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        .feature-toggle-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 14px 0 20px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .feature-item:hover .feature-toggle-hint,
+        .feature-item.active .feature-toggle-hint {
+            opacity: 1;
+        }
+
+        .feature-toggle-hint .chevron {
+            display: inline-block;
+            transition: transform 0.35s ease;
+            font-size: 0.75rem;
+        }
+
+        .feature-item.active .feature-toggle-hint .chevron {
+            transform: rotate(180deg);
+        }
+
+        .feature-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+            opacity: 0;
+        }
+
+        .feature-item.active .feature-details {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .feature-details-inner {
+            border-top: 1.5px solid rgba(26, 92, 173, 0.10);
+            margin-top: 4px;
+            padding: 22px 4px 26px;
+            text-align: left;
+        }
+
+        .feature-details-inner p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .feature-details-inner p:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-detail-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(26, 92, 173, 0.08);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 4px 12px;
+            margin-bottom: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Responsive Calculator */
+        @media (max-width: 992px) {
+            .calc-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo-container">
+            <div class="logo-placeholder">S</div>
+            <span class="company-name">Servis oken Vsetín</span>
+        </a>
+        <div class="header-contacts">
+            <a href="tel:+420797607163" class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>+420 797 607 163</span>
+            </a>
+            <a href="mailto:hambaalek.petr@seznam.cz" class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>hambaalek.petr@seznam.cz</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Servis oken Vsetín</h1>
+            <p>Postaráme se o to, aby vaše okna těsnila, hladce se ovládala a šetřila vaše náklady na energie.</p>
+            <a href="#contact" class="cta-button">Objednat nezávaznou poptávku</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-title">
+            <h2>Naše služby</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- Windows Service -->
+            <div class="service-card" onclick="toggleServiceCard(this)">
+                <i class="fas fa-window-maximize service-icon"></i>
+                <h3>Servis oken</h3>
+                <p>Kompletní péče o všechna plastová, dřevěná i hliníková okna.</p>
+                <ul>
+                    <li>Seřízení a promazání kování</li>
+                    <li>Výměna poškozeného těsnění</li>
+                    <li>Opravy a výměny dílů kování</li>
+                    <li>Výměna izolačních dvojskel za trojskla</li>
+                </ul>
+                <div class="sc-toggle-hint">
+                    <span class="sc-label">Zjistit více</span>
+                    <span class="sc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="service-details">
+                    <div class="service-details-inner">
+                        <p class="sd-lead">Okno, které skřípe, těsní špatně nebo jde těžko otevřít, není jen nepříjemné
+                            — každý den vás připravuje o peníze i komfort. Náš servis to změní v jedné návštěvě.</p>
+                        <ol class="sd-steps">
+                            <li>
+                                <span class="sd-step-num">1</span>
+                                <span><strong>Diagnostika</strong> — Prohlédneme každé okno zblízka: zkontrolujeme
+                                    doléhání křídla, stav těsnění, funkci klik a závěsů. Nic nepřeskakujeme.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">2</span>
+                                <span><strong>Seřízení kování</strong> — Pomocí přesných nástrojů nastavíme výšku,
+                                    stranu i přítlak křídla tak, aby okno doléhalo rovnoměrně po celém obvodu.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">3</span>
+                                <span><strong>Promazání mechanismů</strong> — Speciálním přípravkem ošetříme všechny
+                                    pohyblivé části kování — pantů, rohu, kliky i uzávěrů. Žádné drhnutí, žádný
+                                    skřípot.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">4</span>
+                                <span><strong>Výměna těsnění</strong> — Opotřebované nebo popraskané těsnění vyměníme za
+                                    nové. Výsledek pocítíte okamžitě — ticho, teplo, žádný průvan.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">5</span>
+                                <span><strong>Kontrola a závěr</strong> — Na konci každé návštěvy zkontrolujeme funkci
+                                    okna, vyzkoušíme otevírání a zavírání a uklidíme po sobě.</span>
+                            </li>
+                        </ol>
+                        <div class="sd-callout">
+                            ⏱️ <strong>Jak dlouho to trvá?</strong> Jedno okno zvládneme servisovat za 15–30 minut. Celý
+                            byt (6–8 oken) obvykle za 2–3 hodiny. Přijedeme k vám domů, bez nutnosti cokoli demontovat.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doors Service -->
+            <div class="service-card" onclick="toggleServiceCard(this)">
+                <i class="fas fa-door-open service-icon"></i>
+                <h3>Servis dveří</h3>
+                <p>Zajistíme bezchybný chod vašich vchodových i balkonových dveří.</p>
+                <ul>
+                    <li>Seřízení a údržba vstupních dveří</li>
+                    <li>Výměna klik, zámků a vložek</li>
+                    <li>Oprava samozavíračů</li>
+                    <li>Montáž bezpečnostního kování</li>
+                </ul>
+                <div class="sc-toggle-hint">
+                    <span class="sc-label">Zjistit více</span>
+                    <span class="sc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="service-details">
+                    <div class="service-details-inner">
+                        <p class="sd-lead">Vchodové dveře jsou první linií bezpečnosti vašeho domova. Zasekávající se
+                            zámek, dveře co samy nedrží nebo skřípaní při každém otevření — to jsou problémy, které
+                            řešíme na počkání.</p>
+                        <ol class="sd-steps">
+                            <li>
+                                <span class="sd-step-num">1</span>
+                                <span><strong>Prohlídka závěsů a rámu</strong> — Zkontrolujeme, zda jsou dveře správně
+                                    zavěšeny a zda křídlo nezatěžuje rám asymetricky. I drobný skluz závěsu způsobí
+                                    špatné dovírání.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">2</span>
+                                <span><strong>Seřízení a výměna závěsů</strong> — 3D seřiditelné závěsy nastavíme do
+                                    ideální polohy. V případě poškození závěs ihned vyměníme za shodný díl.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">3</span>
+                                <span><strong>Oprava nebo výměna zámku a vložky</strong> — Opotřebovaná cylindrická
+                                    vložka je bezpečnostní riziko. Nabízíme výměnu za certifikované vložky Fab, Tokoz
+                                    nebo Mul-T-Lock.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">4</span>
+                                <span><strong>Samozavírač</strong> — Nastavíme rychlost a sílu dovření, nebo vyměníme
+                                    nefunkční samozavírač za nový. Dveře budou vždy bezpečně zavřené.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">5</span>
+                                <span><strong>Bezpečnostní kování</strong> — Na přání namontujeme bezpečnostní štít,
+                                    kování s krytem vložky nebo bezpečnostní řetízkový uzávěr.</span>
+                            </li>
+                        </ol>
+                        <div class="sd-callout">
+                            🔒 <strong>Tip:</strong> Výměna cylindrické vložky za bezpečnostní trvá jen 10 minut a
+                            výrazně zvyšuje odolnost dveří proti vloupání. Zeptejte se nás na certifikované vložky.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessories Service -->
+            <div class="service-card" onclick="toggleServiceCard(this)">
+                <i class="fas fa-tools service-icon"></i>
+                <h3>Ostatní příslušenství</h3>
+                <p>Opravy a montáž doplňků, které zpříjemní vaše bydlení.</p>
+                <ul>
+                    <li>Opravy žaluzií a rolet</li>
+                    <li>Výměna sítí proti hmyzu</li>
+                    <li>Seřízení stínící techniky</li>
+                    <li>Montáž nových doplňků</li>
+                </ul>
+                <div class="sc-toggle-hint">
+                    <span class="sc-label">Zjistit více</span>
+                    <span class="sc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="service-details">
+                    <div class="service-details-inner">
+                        <p class="sd-lead">Příslušenství oken a dveří je stejně důležité jako samotné okno. Rozbité
+                            žaluzie, přetrhané sítě nebo nefunkční rolety — drobnosti, které denně otravují život.
+                            Vyřešíme je rychle a spolehlivě.</p>
+                        <ol class="sd-steps">
+                            <li>
+                                <span class="sd-step-num">1</span>
+                                <span><strong>Opravy žaluzií a rolet</strong> — Opravíme přetrhané šňůry, zlomené
+                                    lamely, zaseklé mechanismy nebo vadné pohony. Většinu oprav zvládneme přímo na místě
+                                    bez demontáže.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">2</span>
+                                <span><strong>Výměna sítí proti hmyzu</strong> — Přeměříme váš otvor a síť ušijeme nebo
+                                    objednáme na míru. Montáž do stávajícího rámu trvá jen pár minut.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">3</span>
+                                <span><strong>Seřízení stínící techniky</strong> — Venkovní markýzy, screeny nebo
+                                    interiérové žaluzie seřídíme, promazáme a zkontrolujeme vodicí lišty. Eliminujeme
+                                    hluk při větru i skřípání.</span>
+                            </li>
+                            <li>
+                                <span class="sd-step-num">4</span>
+                                <span><strong>Montáž nových doplňků</strong> — Plánujete nové žaluzie, rolety nebo sítě?
+                                    Poradíme s výběrem, zaměříme a namontujeme. Vše pod jednou střechou.</span>
+                            </li>
+                        </ol>
+                        <div class="sd-callout">
+                            🌿 <strong>Věděli jste?</strong> Správně seřízená venkovní roleta v létě sníží teplotu v
+                            místnosti o 4–6 °C a ušetří na klimatizaci. Investice do seřízení = levnější provoz.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Why Service Section -->
+    <section class="section features-section">
+        <div class="section-title">
+            <h2>Proč pravidelně servisovat okna?</h2>
+            <div class="underline"></div>
+            <p style="margin-top: 15px; color: var(--text-light);">Drobná investice do servisu vám ušetří tisíce v
+                budoucnu.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <!-- Úspora peněz -->
+            <div class="feature-item" onclick="toggleFeature(this)">
+                <div class="feature-icon"><i class="fas fa-piggy-bank"></i></div>
+                <h4>Úspora peněz</h4>
+                <p>Správně seřízená a utěsněná okna zamezují únikům tepla, což se okamžitě projeví na vašich měsíčních
+                    účtech za energie.</p>
+                <div class="feature-toggle-hint">
+                    <span>Číst více</span>
+                    <span class="chevron"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="feature-details">
+                    <div class="feature-details-inner">
+                        <span class="feature-detail-tag"><i class="fas fa-lightbulb"></i>&nbsp;Věděli jste?</span>
+                        <p>Pan Novák z Vsetína si myslel, že mu zimy prostě vychází draze. Platil přes
+                            7&nbsp;000&nbsp;Kč měsíčně za vytápění a myslel si, že to tak prostě je.</p>
+                        <p>Po jednom servisu oken jsme utěsnili netěsnosti, seřídili dorazy a vyměnili opotřebené
+                            těsnění. Následující zimu mu přišel účet o <strong>1&nbsp;800&nbsp;Kč nižší</strong> — každý
+                            měsíc. Za rok ušetřil přes 20&nbsp;000&nbsp;Kč.</p>
+                        <p>Investice do servisu se mu vrátila za méně než 3&nbsp;týdny.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delší životnost -->
+            <div class="feature-item" onclick="toggleFeature(this)">
+                <div class="feature-icon"><i class="fas fa-history"></i></div>
+                <h4>Delší životnost</h4>
+                <p>Pravidelné promazání a seřízení kování chrání mechanismy před nadměrným opotřebením a oddaluje
+                    nutnost nákladné výměny.</p>
+                <div class="feature-toggle-hint">
+                    <span>Číst více</span>
+                    <span class="chevron"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="feature-details">
+                    <div class="feature-details-inner">
+                        <span class="feature-detail-tag"><i class="fas fa-tools"></i>&nbsp;Příklad z praxe</span>
+                        <p>Kvalitní plastové okno by mělo vydržet 30 i více let. Jenže bez pravidelné péče kování začne
+                            tuhnout, těsnění praská a sklo kondenzuje uvnitř.</p>
+                        <p>Vídáme okna stará pouhých <strong>8 let</strong>, která vypadají jako 25 let stará — jen
+                            proto, že je majitel nikdy nenechal seřídit. A naopak okna z roku 2001, která fungují jako
+                            nová, protože je jednou ročně promazali.</p>
+                        <p>Pravidelný servis je nejjednodušší způsob, jak oddálit výměnu o desítky tisíc korun.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticho a komfort -->
+            <div class="feature-item" onclick="toggleFeature(this)">
+                <div class="feature-icon"><i class="fas fa-volume-mute"></i></div>
+                <h4>Ticho a komfort</h4>
+                <p>Kvalitní těsnění a doléhání křídla k rámu výrazně snižuje hluk z ulice a eliminuje nepříjemný průvan
+                    v domácnosti.</p>
+                <div class="feature-toggle-hint">
+                    <span>Číst více</span>
+                    <span class="chevron"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="feature-details">
+                    <div class="feature-details-inner">
+                        <span class="feature-detail-tag"><i class="fas fa-wind"></i>&nbsp;Průvan a hluk</span>
+                        <p>Průvan není jen nepříjemný — je to signál, že vaše okno propouští teplý vzduch ven a studený
+                            dovnitř. Každý den, kdy fouká průvan, platíte za vytápění ulice.</p>
+                        <p>Správně seřízené okno přiléhá k rámu rovnoměrně po celém obvodu. Výsledkem je <strong>ticho,
+                                teplo a žádný průvan</strong>. Zákazníci nám říkají, že po servisu mají pocit, jako by
+                            se přestěhovali do nového bytu.</p>
+                        <p>Zvláště citelný je rozdíl u rušných ulic — dobré utěsnění sníží hluk z venku o 30–40&nbsp;%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snadné ovládání -->
+            <div class="feature-item" onclick="toggleFeature(this)">
+                <div class="feature-icon"><i class="fas fa-feather-alt"></i></div>
+                <h4>Snadné ovládání</h4>
+                <p>Už žádné drhnutí nebo těžké zavírání. Po servisu budou vaše okna fungovat lehce a hladce jako nová.
+                </p>
+                <div class="feature-toggle-hint">
+                    <span>Číst více</span>
+                    <span class="chevron"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="feature-details">
+                    <div class="feature-details-inner">
+                        <span class="feature-detail-tag"><i class="fas fa-smile"></i>&nbsp;Komfort každý den</span>
+                        <p>Ráno spěcháte do práce a okno prostě nejde zavřít. Nebo se klika pohybuje tuze, s nepříjemným
+                            drháním. Tyto problémy jsou drobné — ale každodenní.</p>
+                        <p>Příčinou bývá opotřebované či neseřízené kování, nebo okno jednoduše „sjelo" z původní
+                            polohy. Stačí <strong>nastavit polohu křídla</strong>, promazat klouby a seřídit dorazy — a
+                            okno opět funguje jako v den montáže.</p>
+                        <p>Tuto opravu zvládneme typicky za 15–20 minut na okno. Výsledek? Okno, které otevíráte jedním
+                            prstem, bez námahy.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section calculator-section" id="calc">
+        <div class="calc-container">
+            <div class="calc-inputs" id="calculator">
+                <h3>Úsporná kalkulačka</h3>
+                <p>Naše kalkulačka Vám orientačně vygeneruje, kolik korun můžete ušetřit po vyservisování vašich oken.
+                </p>
+
+                <div class="form-group">
+                    <label for="windowType">Jaká máte okna?</label>
+                    <select id="windowType">
+                        <option value="plast">Plastové</option>
+                        <option value="drevo">Dřevěné</option>
+                        <option value="hlinik">Hliníkové</option>
+                        <option value="drevohlinik">Dřevohliníkové</option>
+                        <option value="plasthlinik">Plasthliníkové</option>
+                        <option value="jine">Jiné...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="windowAge">Jak stará jsou vaše okna?</label>
+                    <select id="windowAge">
+                        <option value="1">1 rok</option>
+                        <option value="2">2 roky</option>
+                        <option value="3">3 roky</option>
+                        <option value="4">4 roky</option>
+                        <option value="5" selected>5 let</option>
+                        <option value="10">10 let</option>
+                        <option value="15">15 let</option>
+                        <option value="20">20 let</option>
+                        <option value="25">25 let</option>
+                        <option value="30">30 a více let</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastService">Před kolika lety jste servisovali okna?</label>
+                    <select id="lastService">
+                        <option value="nikdy">Nikdy</option>
+                        <option value="1">před rokem</option>
+                        <option value="2">před 2 lety</option>
+                        <option value="3">před 3 lety</option>
+                        <option value="5">před 5 lety</option>
+                        <option value="10">před 10 lety</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="heatingCost">Kolik utratíte měsíčně za vytápění? (Kč)</label>
+                    <div style="position: relative;">
+                        <input type="number" id="heatingCost" value="5000" min="0" step="500">
+                        <span style="position: absolute; right: 15px; top: 12px; color: #888;">Kč</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn alt-btn" style="width: 100%;" onclick="calculateSavings()">KOLIK
+                    UŠETŘÍM?</button>
+                <p style="font-size: 0.75rem; margin-top: 15px; text-align: center;">*Poskytnuté informace jsou anonymní
+                    a nebudou nikdy nikde zveřejněny!</p>
+            </div>
+
+            <div class="calc-results">
+                <div class="calc-card">
+                    <h4>V průměru Vám z domácnosti uniká:</h4>
+                    <div class="calc-value" id="heatLossDisplay">14 <span class="calc-unit">%</span></div>
+                    <span class="calc-unit">tepla</span>
+                </div>
+
+                <div class="calc-card highlight">
+                    <h4>Na energiích můžete ušetřit ročně až:</h4>
+                    <div class="calc-value" id="savingsDisplay">8 220 <span class="calc-unit">Kč</span></div>
+                    <a href="#contact" class="calc-cta">Chci servisní prohlídku zdarma</a>
+                    <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.7;">Výsledek je orientační. Přesnější
+                        vyhodnocení stavu vašich oken vám řekneme při servisní prohlídce.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing-section" id="pricing">
+        <div class="section-title">
+            <h2>Ukázkový ceník</h2>
+            <div class="underline"></div>
+            <p style="margin-top: 15px; color: var(--text-light);">Ceny jsou orientační a závisí na rozsahu práce.</p>
+        </div>
+
+        <!-- Promo badge -->
+        <div style="display: flex; justify-content: center; margin-bottom: 28px;">
+            <div style="
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+                border: 1.5px solid #4caf50;
+                border-radius: 50px;
+                padding: 10px 24px;
+                font-size: 0.92rem;
+                font-weight: 700;
+                color: #2e7d32;
+                box-shadow: 0 2px 12px rgba(76,175,80,0.18);
+                letter-spacing: 0.02em;
+            ">
+                <span style="font-size: 1.2rem;">🏷️</span>
+                <span>Akční zaváděcí cena &mdash; platí pro první objednávky v regionu Vsetín</span>
+            </div>
+        </div>
+
+        <div class="pricing-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Služba</th>
+                        <th>Popis</th>
+                        <th>Orientační cena</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Seřízení kování (1 křídlo)</td>
+                        <td>Kontrola, promazání, nastavení tlaku</td>
+                        <td class="price-tag">od 170 Kč</td>
+                    </tr>
+                    <tr>
+                        <td>Výměna těsnění (běžný metr)</td>
+                        <td>Demontáž starého, montáž nového kvalitního těsnění</td>
+                        <td class="price-tag">od 90 Kč</td>
+                    </tr>
+                    <tr>
+                        <td>Doprava Vsetín</td>
+                        <td>Paušální poplatek za výjezd technika po Vsetíně</td>
+                        <td class="price-tag">280 Kč</td>
+                    </tr>
+                    <tr>
+                        <td>Výměna kliky</td>
+                        <td>Práce bez materiálu</td>
+                        <td class="price-tag">od 110 Kč</td>
+                    </tr>
+                    <tr>
+                        <td>Servis stínící techniky</td>
+                        <td>Výměna řetízků, seřízení mechanismu</td>
+                        <td class="price-tag">od 220 Kč</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cenová kalkulačka -->
+        <div class="calc-container"
+            style="background: #f8fbff; border: 1px solid #e1e8f0; padding: 40px; border-radius: var(--radius); margin-top: 40px; grid-template-columns: 1fr 1fr;">
+            <div class="calc-inputs" style="padding: 0; box-shadow: none; background: transparent; text-align: left;">
+                <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 15px;">Orientační kalkulátor ceny
+                </h3>
+
+                <div class="form-group">
+                    <label for="sashCount">Počet oken k seřízení (ks)</label>
+                    <input type="number" id="sashCount" value="4" min="0" oninput="updatePrice()">
+                </div>
+
+                <div class="form-group">
+                    <label for="sealMeters">Výměna těsnění (celkem metrů)</label>
+                    <input type="number" id="sealMeters" value="0" min="0" oninput="updatePrice()">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Lokalita / Doprava</label>
+                    <select id="location" onchange="updatePrice()">
+                        <option value="280">Vsetín (280 Kč)</option>
+                        <option value="550">Okolí do 20km (550 Kč)</option>
+                        <option value="900">Nad 20km (900 Kč)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div
+                style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--white); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow);">
+                <span style="font-size: 1rem; color: var(--text-light); margin-bottom: 5px;">Předpokládaná cena
+                    servisu:</span>
+                <div id="estimatedPrice" style="font-size: 2.5rem; font-weight: 700; color: var(--primary);">0 Kč</div>
+                <p style="font-size: 0.75rem; color: #888; margin-top: 15px; text-align: center;">
+                    *Cena je pouze orientační. Přesnou částku stanoví technik po prohlídce na místě.
+                </p>
+                <a href="#contact" class="cta-button"
+                    style="margin-top: 20px; font-size: 0.9rem; padding: 10px 20px;">Poptat tento servis</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Máte zájem o servis?</h3>
+                <p>Vyplňte krátký formulář a my se vám ozveme zpět s cenovou nabídkou nebo domluvíme termín návštěvy
+                    technika.</p>
+
+                <div style="margin-top: 40px;">
+                    <div class="contact-item" style="margin-bottom: 20px;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 1.5rem; margin-right: 15px;"></i>
+                        <div>
+                            <strong>Působnost:</strong><br>
+                            Vsetín, Val. Meziříčí, Rožnov a okolí
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock" style="font-size: 1.5rem; margin-right: 15px;"></i>
+                        <div>
+                            <strong>Pracovní doba:</strong><br>
+                            Po - Pá: Individuálně po domluvě
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div id="formSuccess" style="display:none; text-align:center; padding: 40px 20px;">
+                    <div style="font-size: 4rem; margin-bottom: 15px;">🎉</div>
+                    <h3 style="color: var(--secondary); margin-bottom: 10px; font-size: 1.6rem;">Poptávka odeslána!</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Děkujeme! Vaši poptávku jsme přijali a
+                        ozveme se vám co nejdříve.</p>
+                    <button onclick="resetForm()" class="submit-btn" style="min-width:160px;">Odeslat další</button>
+                </div>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Jméno a příjmení</label>
+                        <input type="text" id="name" name="name" placeholder="Jan Novák" required>
+                    </div>
+                    <div class="form-group">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="vas@email.cz" required>
+                            </div>
+                            <div>
+                                <label for="phone">Telefon</label>
+                                <input type="tel" id="phone" name="phone" placeholder="797 607 163" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">S čím vám můžeme pomoci?</label>
+                        <textarea id="message" name="message" rows="4"
+                            placeholder="Popište stručně váš problém (např. drhnoucí balkónové dveře, netěsnící okno v kuchyni...)"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" style="width: 100%;" id="submitBtn">Odeslat
+                        poptávku</button>
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 15px; text-align: center;">
+                        Odesláním formuláře souhlasíte se zpracováním osobních údajů v souladu s GDPR.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#" class="footer-logo">Servis oken Vsetín</a>
+        <div class="footer-links">
+            <a href="#home">Domů</a>
+            <a href="#services">Služby</a>
+            <a href="#pricing">Ceník</a>
+            <a href="#contact">Kontakt</a>
+            <a href="#">Ochrana osobních údajů</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Servis oken Vsetín. Všechna práva vyhrazena.
+        </div>
+    </footer>
+
+    <script>
+        // --- Feature accordion toggle ---
+        function toggleFeature(el) {
+            const isActive = el.classList.contains('active');
+            // Close all other open items
+            document.querySelectorAll('.feature-item.active').forEach(function (item) {
+                item.classList.remove('active');
+                item.querySelector('.feature-toggle-hint span:first-child').textContent = 'Číst více';
+            });
+            // Toggle clicked one
+            if (!isActive) {
+                el.classList.add('active');
+                el.querySelector('.feature-toggle-hint span:first-child').textContent = 'Zavřít';
+            }
+        }
+
+        // --- Service card accordion toggle ---
+        function toggleServiceCard(el) {
+            const isActive = el.classList.contains('active');
+            // Close all other open service cards
+            document.querySelectorAll('.service-card.active').forEach(function (card) {
+                card.classList.remove('active');
+                card.querySelector('.sc-label').textContent = 'Zjistit více';
+            });
+            // Toggle clicked one
+            if (!isActive) {
+                el.classList.add('active');
+                el.querySelector('.sc-label').textContent = 'Zavřít';
+            }
+        }
+
+        // Save inquiry to localStorage — instant, no server needed
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !phone || !message) return;
+
+            // 1. Odeslání dat na FormSubmit přes API (na tvůj e-mail)
+            fetch("https://formsubmit.co/ajax/maxak16@seznam.cz", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    Jméno: name,
+                    Email: email,
+                    Telefon: phone,
+                    Zpráva: message
+                })
+            })
+                .then(response => response.json())
+                .then(data => console.log("E-mail úspěšně odeslán:", data))
+                .catch(error => console.error("Chyba při odesílání:", error));
+
+            // 2. Tvoje původní uložení do localStorage (můžeš nechat jako zálohu)
+            const inquiry = {
+                id: Date.now(),
+                date: new Date().toLocaleString('cs-CZ'),
+                name, email, phone, message,
+                status: 'nova'
+            };
+            const existing = JSON.parse(localStorage.getItem('servisOkenPoptavky') || '[]');
+            existing.unshift(inquiry);
+            localStorage.setItem('servisOkenPoptavky', JSON.stringify(existing));
+
+            // 3. Tvoje původní schování formuláře a zobrazení úspěchu
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+            this.reset();
+        });
+
+        function resetForm() {
+            document.getElementById('formSuccess').style.display = 'none';
+            document.getElementById('contactForm').style.display = 'block';
+        }
+
+        // Smooth reveal on scroll (optional micro-interaction)
+        window.addEventListener('scroll', function () {
+            let sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                let sectionTop = section.getBoundingClientRect().top;
+                let windowHeight = window.innerHeight;
+                if (sectionTop < windowHeight * 0.8) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initial setup for sections to animate
+        document.querySelectorAll('.section').forEach(section => {
+            if (section.id !== 'home') {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            }
+        });
+        // Calculator Logic
+        function calculateSavings() {
+            const age = parseInt(document.getElementById('windowAge').value);
+            const lastService = document.getElementById('lastService').value;
+            const heatingCost = parseFloat(document.getElementById('heatingCost').value) || 0;
+
+            const ageValue = age * 1.5;
+            let serviceValue = 0;
+
+            if (lastService === 'nikdy') {
+                serviceValue = 2;
+            } else {
+                serviceValue = parseInt(lastService) * 0.4;
+            }
+
+            const heatLossPercent = Math.min(30, 5 + ageValue + serviceValue);
+            const annualSavings = (heatingCost * 12) * (heatLossPercent / 100);
+
+            document.getElementById('heatLossDisplay').innerHTML = `${Math.round(heatLossPercent)} <span class="calc-unit">%</span>`;
+            document.getElementById('savingsDisplay').innerHTML = `${Math.round(annualSavings).toLocaleString('cs-CZ')} <span class="calc-unit">Kč</span>`;
+
+            // Smoothly scroll to results if on mobile
+            if (window.innerWidth < 992) {
+                document.querySelector('.calc-results').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Price Calculator Logic
+        function updatePrice() {
+            const sashes = parseInt(document.getElementById('sashCount').value) || 0;
+            const sealMeters = parseInt(document.getElementById('sealMeters').value) || 0;
+            const travel = parseInt(document.getElementById('location').value) || 0;
+
+            const basePrice = (sashes * 170) + (sealMeters * 90) + travel;
+
+            document.getElementById('estimatedPrice').innerText = `${basePrice.toLocaleString('cs-CZ')} Kč`;
+        }
+
+        // Initial calls
+        calculateSavings();
+        updatePrice();
+    </script>
+</body>
+
+</html>
